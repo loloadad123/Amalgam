@@ -212,6 +212,15 @@ void CAntiAim::Run(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* pCmd, bo
 {
 	G::AntiAim = AntiAimOn() && ShouldRun(pLocal, pWeapon, pCmd);
 
+	if (Vars::AntiAim::NoJitterOnShot.Value && G::Attacking == 1
+		&& (Vars::Aimbot::General::AimType.Value == Vars::Aimbot::General::AimTypeEnum::Silent
+			|| Vars::Aimbot::General::AimType.Value == Vars::Aimbot::General::AimTypeEnum::Locking))
+	{
+		vRealAngles = { pCmd->viewangles.x, pCmd->viewangles.y };
+		vFakeAngles = vRealAngles;
+		return;
+	}
+
 	int iAntiBackstab = F::Misc.AntiBackstab(pLocal, pCmd, bSendPacket);
 	if (!iAntiBackstab)
 		FakeShotAngles(pLocal, pWeapon, pCmd);
