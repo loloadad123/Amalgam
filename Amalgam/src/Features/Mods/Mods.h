@@ -22,6 +22,8 @@ struct Mod_t
 class CMods
 {
 public:
+	void Initialize();
+
 	void Add(std::string sName, std::string sAuthor, std::string sDescription, std::string sVersion, std::function<void()> fOnLoad, std::function<void()> fOnUnload = {});
 
 	void Load(size_t iIndex);
