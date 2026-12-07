@@ -46,7 +46,7 @@ MAKE_HOOK(CBaseAnimating_InternalDrawModel, S::CBaseAnimating_InternalDrawModel(
 	if (!s_bDrawingViewmodel /*|| !(flags & STUDIO_RENDER)*/)
 		return CALL_ORIGINAL(rcx, flags);
 
-	if (Vars::Visuals::Viewmodel::HideHands.Value && !reinterpret_cast<CBaseAnimating*>(rcx)->IsValid())
+	if (Vars::Visuals::Viewmodel::HideHands.Value && reinterpret_cast<CBaseAnimating*>(rcx)->IsValid())
 		return 0;
 
 	int iReturn;
