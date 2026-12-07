@@ -22,15 +22,25 @@ namespace
 			char szPath[MAX_PATH] = {};
 			if (GetModuleFileNameA(hModule, szPath, MAX_PATH))
 			{
-				std::filesystem::path tPath = std::filesystem::path(szPath).parent_path() / "mods";
+				std::filesystem::path tDir = std::filesystem::path(szPath).parent_path();
+
+				std::filesystem::path tPath = tDir / "mods";
 				if (std::filesystem::exists(tPath))
 					return tPath;
+
+				std::filesystem::path tParent = tDir.parent_path() / "mods";
+				if (std::filesystem::exists(tParent))
+					return tParent;
 			}
 		}
 
 		std::filesystem::path tWorking = std::filesystem::current_path() / "doesforking" / "mods";
 		if (std::filesystem::exists(tWorking))
 			return tWorking;
+
+		std::filesystem::path tLegacy = std::filesystem::current_path() / "Amalgam" / "mods";
+		if (std::filesystem::exists(tLegacy))
+			return tLegacy;
 
 		std::filesystem::path tLocal = std::filesystem::current_path() / "mods";
 		if (std::filesystem::exists(tLocal))

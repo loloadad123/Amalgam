@@ -3772,6 +3772,8 @@ void CMenu::MenuMods()
 {
 	using namespace ImGui;
 
+	F::Mods.Initialize();
+
 	if (BeginTable("ModsTable", 1))
 	{
 		TableNextColumn();
@@ -3790,7 +3792,7 @@ void CMenu::MenuMods()
 						auto& tMod = F::Mods.m_vMods[i];
 						PushID(int(i));
 
-						FText(std::format("{}  v{}  вЂ”  {}", tMod.m_sName, tMod.m_sVersion, tMod.m_sAuthor).c_str(), { 5, 5 }, 0, F::Render.FontBold);
+						FText(std::format("{}  v{}  —  {}", tMod.m_sName, tMod.m_sVersion, tMod.m_sAuthor).c_str(), { 5, 5 }, 0, F::Render.FontBold);
 						if (!tMod.m_sDescription.empty())
 							FText(tMod.m_sDescription.c_str(), { 5, 5 });
 
