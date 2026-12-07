@@ -2,8 +2,7 @@
 
   ## <img src=".github/assets/doesforking_banner.png" alt="doesforking" width="640">
 
-  [![Stars](https://img.shields.io/github/stars/rei-2/Amalgam?style=for-the-badge&color=white&logo=github)](/../../stargazers)
-  [![Discord](https://img.shields.io/discord/1227898008373297223?style=for-the-badge&color=blue&labelColor=grey&label=Discord&logo=discord)](https://discord.gg/RbP9DfkUhe)
+  [![Discord](https://img.shields.io/badge/Discord-profile-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1116700887193243668)
   [![Workflow status](https://img.shields.io/github/actions/workflow/status/rei-2/Amalgam/msbuild.yml?branch=master&style=for-the-badge)](/../../actions)
   [![Commit activity](https://img.shields.io/github/commit-activity/m/rei-2/Amalgam?style=for-the-badge)](/../../commits/)
   
