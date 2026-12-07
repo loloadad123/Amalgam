@@ -10,7 +10,7 @@ namespace
 {
 	extern "C" IMAGE_DOS_HEADER __ImageBase;
 
-	constexpr const char* s_szMarker = "amalgam_mod.marker";
+	constexpr const char* s_szMarker = "doesforking_mod.marker";
 	constexpr int s_iOutputFlags = OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG;
 
 	std::filesystem::path GetModsPath()
@@ -28,7 +28,7 @@ namespace
 			}
 		}
 
-		std::filesystem::path tWorking = std::filesystem::current_path() / "Amalgam" / "mods";
+		std::filesystem::path tWorking = std::filesystem::current_path() / "doesforking" / "mods";
 		if (std::filesystem::exists(tWorking))
 			return tWorking;
 
@@ -83,7 +83,7 @@ namespace
 		auto tModsPath = GetModsPath();
 		if (tModsPath.empty())
 		{
-			SDK::Output("Mods", "mods folder not found next to DLL or in Amalgam folder", ERROR_COLOR, s_iOutputFlags, ICON_MD_CANCEL);
+			SDK::Output("Mods", "mods folder not found next to DLL or in doesforking folder", ERROR_COLOR, s_iOutputFlags, ICON_MD_CANCEL);
 			return;
 		}
 
