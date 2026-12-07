@@ -589,6 +589,7 @@ NAMESPACE_BEGIN(Vars)
 		NAMESPACE_BEGIN(Viewmodel)
 			CVar(CrosshairAim, "Crosshair aim", false, VISUAL);
 			CVar(ViewmodelAim, "Viewmodel aim", false, VISUAL);
+			CVar(HideHands, "Hide hands", false, VISUAL);
 			CVar(OffsetX, VA_LIST("Offset X", "Viewmodel offset X"), 0.f, VISUAL | SLIDER_PRECISION, -45.f, 45.f, 5.f);
 			CVar(OffsetY, VA_LIST("Offset Y", "Viewmodel offset Y"), 0.f, VISUAL | SLIDER_PRECISION, -45.f, 45.f, 5.f);
 			CVar(OffsetZ, VA_LIST("Offset Z", "Viewmodel offset Z"), 0.f, VISUAL | SLIDER_PRECISION, -45.f, 45.f, 5.f);

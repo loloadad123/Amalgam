@@ -1212,6 +1212,7 @@ void CMenu::MenuVisuals(int iTab)
 						FSlider(Vars::Visuals::Viewmodel::SwayInterp, FSliderEnum::Right);
 					}
 					PopTransparent();
+					FToggle(Vars::Visuals::Viewmodel::HideHands, FToggleEnum::Left);
 				} EndSection();
 				if (Section("World"))
 				{
