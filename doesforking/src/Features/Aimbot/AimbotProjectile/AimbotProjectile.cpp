@@ -471,6 +471,9 @@ static inline void DrawTrace(bool bSuccess, Color_t tColor, CGameTrace& trace)
 
 static inline void HandleTrace(const Vec3& vPoint, std::vector<Setup_t>& vPoints, const Vec3& vTargetEye, Info_t& tInfo, std::function<bool()> fCheckPointTrace, std::function<bool()> fCheckPointAir, CGameTrace& trace, ITraceFilter& filter, int i = 0)
 {
+	const bool bWallbang = Vars::Aimbot::Projectile::Wallbang.Value && tInfo.m_pWeapon
+		&& tInfo.m_pWeapon->GetWeaponID() == TF_WEAPON_ROCKETLAUNCHER;
+
 	// out
 	SDK::TraceHull(vTargetEye, vPoint, -tInfo.m_vHull, tInfo.m_vHull, MASK_SOLID, &filter, &trace);
 #ifdef SPLASH_DEBUG5
@@ -503,7 +506,7 @@ static inline void HandleTrace(const Vec3& vPoint, std::vector<Setup_t>& vPoints
 #ifdef SPLASH_DEBUG1
 	DrawTrace(!trace.DidHit(), Vars::Colors::IndicatorMid.Value, trace);
 #endif
-	if (trace.DidHit())
+	if (trace.DidHit() && !bWallbang)
 		return;
 
 	SDK::TraceHull(vPoint, vTargetEye, -tInfo.m_vHull, tInfo.m_vHull, MASK_SOLID, &filter, &trace);
@@ -1210,7 +1213,8 @@ bool CAimbotProjectile::TestAngle(const Vec3& vPoint, const Vec3& vAngles, int i
 #ifdef SPLASH_DEBUG4
 		G::LineStorage.emplace_back(std::pair<Vec3, Vec3>(m_tProjInfo.m_vPos, trace.endpos), I::GlobalVars->curtime + 5.f, Color_t(0, 0, 0));
 #endif
-		if (Math::FullFraction(m_tProjInfo.m_vPos, vPoint, trace) < 0.999f && trace.m_pEnt != tTarget.m_pEntity)
+		const bool bWallbang = Vars::Aimbot::Projectile::Wallbang.Value && pWeapon->GetWeaponID() == TF_WEAPON_ROCKETLAUNCHER;
+		if (Math::FullFraction(m_tProjInfo.m_vPos, vPoint, trace) < 0.999f && trace.m_pEnt != tTarget.m_pEntity && !bWallbang)
 			return false;
 	}
 
