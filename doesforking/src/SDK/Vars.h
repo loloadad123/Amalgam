@@ -392,6 +392,7 @@ NAMESPACE_BEGIN(Vars)
 			CVar(IgnoreRazorback, "Ignore razorback", false);
 			CVar(SwingPrediction, "Swing prediction", true);
 			CVar(WhipTeam, "Whip team", false);
+			CVar(TrolldierAssist, "Trolldier assist", true);
 
 			CVar(SwingTicks, "Swing ticks", 13, NOSAVE | DEBUGVAR | SLIDER_MIN, 0, 14);
 			CVar(SwingPredictLag, "Swing predict lag", true, NOSAVE | DEBUGVAR);
