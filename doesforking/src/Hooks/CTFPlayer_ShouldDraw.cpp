@@ -10,10 +10,35 @@ MAKE_SIGNATURE(CBaseCombatWeapon_ShouldDraw, "client.dll", "48 89 5C 24 ? 57 48 
 MAKE_SIGNATURE(CBasePlayer_BuildFirstPersonMeathookTransformations_ShouldDrawThisPlayer_Call, "client.dll", "84 C0 0F 84 ? ? ? ? 48 8B 94 24 ? ? ? ? 48 8B CE", 0x0);
 //MAKE_SIGNATURE(CBaseCombatWeapon_CalcOverrideModelIndex_ShouldDrawLocalPlayer_Call, "client.dll", "84 C0 75 ? B8 ? ? ? ? 48 8B 5C 24", 0x0);
 
+static inline bool ZoomHidesLocalRenderable(void* pRenderable)
+{
+	if (!Vars::Visuals::Thirdperson::HideModelOnZoom.Value || !Vars::Visuals::Thirdperson::Enabled.Value)
+		return false;
+	if (!I::Input->CAM_IsThirdPerson() || F::Spectate.HasTarget())
+		return false;
+
+	auto pLocal = H::Entities.GetLocal();
+	return pLocal && pLocal->IsAlive() && pLocal->InCond(TF_COND_ZOOMED) && pRenderable == pLocal->GetClientRenderable();
+}
+
+static inline bool ZoomHidesLocalPlayer()
+{
+	if (!Vars::Visuals::Thirdperson::HideModelOnZoom.Value || !Vars::Visuals::Thirdperson::Enabled.Value)
+		return false;
+	if (!I::Input->CAM_IsThirdPerson() || F::Spectate.HasTarget())
+		return false;
+
+	auto pLocal = H::Entities.GetLocal();
+	return pLocal && pLocal->IsAlive() && pLocal->InCond(TF_COND_ZOOMED);
+}
+
 MAKE_HOOK(CTFPlayer_ShouldDraw, S::CTFPlayer_ShouldDraw(), bool,
 	void* rcx)
 {
 	DEBUG_RETURN(CTFPlayer_ShouldDraw, rcx);
+
+	if (ZoomHidesLocalRenderable(rcx))
+		return false;
 
 	if (F::Spectate.HasTarget() && !I::EngineClient->IsHLTV())
 	{
@@ -32,6 +57,13 @@ MAKE_HOOK(CBasePlayer_ShouldDrawThisPlayer, S::CBasePlayer_ShouldDrawThisPlayer(
 	void* rcx)
 {
 	DEBUG_RETURN(CBasePlayer_ShouldDrawThisPlayer, rcx);
+
+	if (ZoomHidesLocalPlayer())
+	{
+		auto pLocal = H::Entities.GetLocal();
+		if (pLocal && rcx == pLocal)
+			return false;
+	}
 
 	const auto dwRetAddr = uintptr_t(_ReturnAddress());
 	//const auto dwDesired = S::CTFWeaponBase_PostDataUpdate_ShouldDrawThisPlayer_Call();
@@ -66,6 +98,9 @@ MAKE_HOOK(CBasePlayer_ShouldDrawLocalPlayer, S::CBasePlayer_ShouldDrawLocalPlaye
 
 	//if (dwRetAddr == dwDesired)
 	//	return false;
+
+	if (ZoomHidesLocalPlayer())
+		return false;
 
 	if (F::Spectate.HasTarget() && !I::EngineClient->IsHLTV())
 	{
