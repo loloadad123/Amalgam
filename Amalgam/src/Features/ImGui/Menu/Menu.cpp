@@ -10,6 +10,7 @@
 #include "../../Resolver/Resolver.h"
 #include "../../Visuals/Visuals.h"
 #include "../../Misc/Misc.h"
+#include "../../Mods/Mods.h"
 #include "../../Output/Output.h"
 #include "../../World/World.h"
 #include "../../Simulation/ProjectileSimulation/ProjectileSimulation.h"
@@ -85,13 +86,14 @@ void CMenu::DrawMenu()
 				{ "VISUALS", "ESP", "MISC##", "MENU" },
 				{ "MISC" },
 				{ "LOGS", "PLAYERLIST", "SETTINGS##", "OUTPUT" },
-				{ "SETTINGS", "CONFIG", "BINDS", "MATERIALS", "MISC##" }
+				{ "SETTINGS", "CONFIG", "BINDS", "MATERIALS", "MISC##" },
+				{ "MODS" }
 			},
-			{ &iTab, &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab },
+			{ &iTab, &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab, nullptr },
 			{ flSize - H::Draw.Scale(16), H::Draw.Scale(36) },
 			{ H::Draw.Scale(8), H::Draw.Scale(8) + flOffset },
 			FTabsEnum::Vertical | FTabsEnum::HorizontalIcons | FTabsEnum::AlignLeft | FTabsEnum::BarLeft,
-			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS } },
+			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS }, { ICON_MD_EXTENSION } },
 			{ H::Draw.Scale(10), 0 }, {},
 			{}, { H::Draw.Scale(22), 0 }
 		);
@@ -124,6 +126,7 @@ void CMenu::DrawMenu()
 				case 3: MenuMisc(); break;
 				case 4: MenuLogs(iLogsTab); break;
 				case 5: MenuSettings(iSettingsTab); break;
+				case 6: MenuMods(); break;
 				}
 			}
 			else
@@ -3762,6 +3765,54 @@ void CMenu::MenuSearch(std::string sSearch)
 	}
 	if (uLastSection)
 		EndSection();
+}
+
+void CMenu::MenuMods()
+{
+	using namespace ImGui;
+
+	if (BeginTable("ModsTable", 1))
+	{
+		TableNextColumn();
+		{
+			if (Section("Installed mods"))
+			{
+				if (F::Mods.m_vMods.empty())
+				{
+					FText("No mods installed.", { 5, 5 });
+					FText("Mods added to the build appear here.", { 5, 5 });
+				}
+				else
+				{
+					for (size_t i = 0; i < F::Mods.m_vMods.size(); i++)
+					{
+						auto& tMod = F::Mods.m_vMods[i];
+						PushID(int(i));
+
+						FText(std::format("{}  v{}  —  {}", tMod.m_sName, tMod.m_sVersion, tMod.m_sAuthor).c_str(), { 5, 5 }, 0, F::Render.FontBold);
+						if (!tMod.m_sDescription.empty())
+							FText(tMod.m_sDescription.c_str(), { 5, 5 });
+
+						PushStyleColor(ImGuiCol_Text, tMod.m_bLoaded ? F::Render.Accent.Value : F::Render.Inactive.Value);
+						FText(tMod.m_bLoaded ? "Status: loaded" : "Status: not loaded", { 5, 5 });
+						PopStyleColor();
+
+						if (FButton(tMod.m_bLoaded ? "Unload" : "Load", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 30 }))
+						{
+							if (tMod.m_bLoaded)
+								F::Mods.Unload(i);
+							else
+								F::Mods.Load(i);
+						}
+
+						Separator();
+						PopID();
+					}
+				}
+			} EndSection();
+		}
+		EndTable();
+	}
 }
 #pragma endregion
 

@@ -24,6 +24,7 @@ private:
 	void MenuMisc(int iTab = 0);
 	void MenuLogs(int iTab = 0);
 	void MenuSettings(int iTab = 0);
+	void MenuMods();
 	void MenuSearch(std::string sSearch);
 
 	void AddDraggable(const char* sLabel, ConfigVar<DragBox_t>& tVar, bool bShouldDraw = true, ImVec2 vSize = { H::Draw.Scale(100), H::Draw.Scale(40) });
