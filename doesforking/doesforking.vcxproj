@@ -925,6 +925,8 @@
     <ClCompile Include="src\Features\Configs\Configs.cpp" />
 
     <ClCompile Include="src\Features\Mods\Mods.cpp" />
+
+    <ClCompile Include="src\Features\Music\Music.cpp" />
     <ClCompile Include="src\Features\CritHack\CritHack.cpp" />
     <ClCompile Include="src\Features\EnginePrediction\EnginePrediction.cpp" />
     <ClCompile Include="src\Features\ImGui\Render.cpp" />
@@ -1386,6 +1388,8 @@
     <ClInclude Include="src\Features\Configs\Configs.h" />
 
     <ClInclude Include="src\Features\Mods\Mods.h" />
+
+    <ClInclude Include="src\Features\Music\Music.h" />
     <ClInclude Include="src\Features\ImGui\Render.h" />
     <ClInclude Include="src\Features\ImGui\MaterialDesign\IconDefinitions.h" />
     <ClInclude Include="src\Features\ImGui\MaterialDesign\MaterialIcons.h" />

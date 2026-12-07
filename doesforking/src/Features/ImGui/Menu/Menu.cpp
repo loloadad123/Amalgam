@@ -11,6 +11,7 @@
 #include "../../Visuals/Visuals.h"
 #include "../../Misc/Misc.h"
 #include "../../Mods/Mods.h"
+#include "../../Music/Music.h"
 #include "../../Output/Output.h"
 #include "../../World/World.h"
 #include "../../Simulation/ProjectileSimulation/ProjectileSimulation.h"
@@ -87,13 +88,14 @@ void CMenu::DrawMenu()
 				{ "MISC" },
 				{ "LOGS", "PLAYERLIST", "SETTINGS##", "OUTPUT" },
 				{ "SETTINGS", "CONFIG", "BINDS", "MATERIALS", "MISC##" },
-				{ "MODS" }
+				{ "MODS" },
+				{ "MUSIC" }
 			},
-			{ &iTab, &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab, nullptr },
+			{ &iTab, &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab, nullptr, nullptr },
 			{ flSize - H::Draw.Scale(16), H::Draw.Scale(36) },
 			{ H::Draw.Scale(8), H::Draw.Scale(8) + flOffset },
 			FTabsEnum::Vertical | FTabsEnum::HorizontalIcons | FTabsEnum::AlignLeft | FTabsEnum::BarLeft,
-			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS }, { ICON_MD_EXTENSION } },
+			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS }, { ICON_MD_EXTENSION }, { ICON_MD_MUSIC_NOTE } },
 			{ H::Draw.Scale(10), 0 }, {},
 			{}, { H::Draw.Scale(22), 0 }
 		);
@@ -127,6 +129,7 @@ void CMenu::DrawMenu()
 				case 4: MenuLogs(iLogsTab); break;
 				case 5: MenuSettings(iSettingsTab); break;
 				case 6: MenuMods(); break;
+				case 7: MenuMusic(); break;
 				}
 			}
 			else
@@ -3813,6 +3816,48 @@ void CMenu::MenuMods()
 						}
 
 						Separator();
+						PopID();
+					}
+				}
+			} EndSection();
+		}
+		EndTable();
+	}
+}
+
+void CMenu::MenuMusic()
+{
+	using namespace ImGui;
+
+	if (BeginTable("MusicTable", 1))
+	{
+		TableNextColumn();
+		{
+			if (Section("Playlist"))
+			{
+				if (FButton("Refresh", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 30 }))
+					F::Music.Refresh();
+				if (FButton("Prev", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 30 }))
+					F::Music.Prev();
+				if (FButton("Stop", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 30 }))
+					F::Music.Stop();
+				if (FButton("Next", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 30 }))
+					F::Music.Next();
+
+				if (F::Music.m_vTracks.empty())
+				{
+					FText("No tracks found in the music folder.", { 5, 5 });
+				}
+				else
+				{
+					for (size_t i = 0; i < F::Music.m_vTracks.size(); i++)
+					{
+						PushID(int(i));
+						bool bCurrent = i == F::Music.m_iCurrent && F::Music.m_bPlaying;
+						PushStyleColor(ImGuiCol_Text, bCurrent ? F::Render.Accent.Value : F::Render.Active.Value);
+						if (FButton(std::format("{:02}. {}", i + 1, F::Music.m_vTracks[i].m_sName).c_str(), FButtonEnum::None, { 0, 28 }))
+							F::Music.Play(i);
+						PopStyleColor();
 						PopID();
 					}
 				}
