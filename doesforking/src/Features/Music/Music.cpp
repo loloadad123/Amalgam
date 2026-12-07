@@ -85,7 +85,7 @@ void CMusic::Refresh()
 
 		std::string sExt = tEntry.path().extension().string();
 		std::transform(sExt.begin(), sExt.end(), sExt.begin(), ::tolower);
-		if (sExt != ".mp3" && sExt != ".wav" && sExt != ".ogg" && sExt != ".m4a")
+		if (sExt != ".mp3" && sExt != ".wav" && sExt != ".ogg" && sExt != ".m4a" && sExt != ".aac")
 			continue;
 
 		m_vTracks.push_back({ tEntry.path().filename().string(), tEntry.path().string() });
