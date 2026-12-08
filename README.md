@@ -8,19 +8,15 @@
   [![Workflow status](https://img.shields.io/github/actions/workflow/status/loloadad123/Amalgam/msbuild.yml?branch=master&style=for-the-badge&v=2)](/../../actions)
   [![Commit activity](https://img.shields.io/github/commit-activity/m/loloadad123/Amalgam?style=for-the-badge)](/../../commits/)
   
-  [![Download](.github/assets/download.svg)](https://nightly.link/loloadad123/Amalgam/workflows/msbuild/master/why0hookx64Release.zip)
-  [![PDB](.github/assets/pdb.svg)](https://nightly.link/loloadad123/Amalgam/workflows/msbuild/master/why0hookx64ReleasePDB.zip)
-  [![Download AVX2](.github/assets/download_avx2.svg)](https://nightly.link/loloadad123/Amalgam/workflows/msbuild/master/why0hookx64ReleaseAVX2.zip)
-  [![PDB AVX2](.github/assets/pdb.svg)](https://nightly.link/loloadad123/Amalgam/workflows/msbuild/master/why0hookx64ReleaseAVX2PDB.zip)
+  [![Download](.github/assets/download.svg)](https://github.com/loloadad123/Amalgam/releases/download/why0hook-v1/why0hookx64Release.dll)
+  [![Download AVX2](.github/assets/download_avx2.svg)](https://github.com/loloadad123/Amalgam/releases/download/why0hook-v1/why0hookx64ReleaseAVX2.dll)
   <br>
-  [![Freetype](.github/assets/freetype.svg)](https://nightly.link/loloadad123/Amalgam/workflows/msbuild/master/why0hookx64ReleaseFreetype.zip)
-  [![PDB Freetype](.github/assets/pdb.svg)](https://nightly.link/loloadad123/Amalgam/workflows/msbuild/master/why0hookx64ReleaseFreetypePDB.zip)
-  [![Freetype AVX2](.github/assets/freetype_avx2.svg)](https://nightly.link/loloadad123/Amalgam/workflows/msbuild/master/why0hookx64ReleaseFreetypeAVX2.zip)
-  [![PDB Freetype AVX2](.github/assets/pdb.svg)](https://nightly.link/loloadad123/Amalgam/workflows/msbuild/master/why0hookx64ReleaseFreetypeAVX2PDB.zip)
+  [![Freetype](.github/assets/freetype.svg)](https://github.com/loloadad123/Amalgam/releases/download/why0hook-v1/why0hookx64ReleaseFreetype.dll)
+  [![Freetype AVX2](.github/assets/freetype_avx2.svg)](https://github.com/loloadad123/Amalgam/releases/download/why0hook-v1/why0hookx64ReleaseFreetypeAVX2.dll)
 
-  <sub>AVX2 may be faster than SSE2 though not all CPUs support it (`Steam > Help > System Information > Processor Information > AVX2`). Freetype uses freetype as the text rasterizer and includes some custom fonts, which results in better looking text but larger DLL sizes. PDBs are for developer use. </sub>
+  <sub>AVX2 may be faster than SSE2 though not all CPUs support it (`Steam > Help > System Information > Processor Information > AVX2`). Freetype uses freetype as the text rasterizer and includes some custom fonts, which results in better looking text but larger DLL sizes. </sub>
   <br><br>
-  <sub>If nightly.link is down or can't be accessed, you can still download through [GitHub](https://github.com/loloadad123/Amalgam/actions) with an account. </sub>
+  <sub>All builds are attached to the [latest release](https://github.com/loloadad123/Amalgam/releases). </sub>
 
   ##
 
