@@ -2,6 +2,8 @@
 
   ## <img src=".github/assets/doesforking_banner.png" alt="doesforking" width="640">
 
+  Fork of Amalgam by janaswage — for comfortable play and mini HvH.
+
   [![Discord](https://img.shields.io/badge/Discord-profile-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1116700887193243668)
   [![Workflow status](https://img.shields.io/github/actions/workflow/status/janaswage-coder/doesforking/msbuild.yml?branch=master&style=for-the-badge)](/../../actions)
   [![Commit activity](https://img.shields.io/github/commit-activity/m/janaswage-coder/doesforking?style=for-the-badge)](/../../commits/)
