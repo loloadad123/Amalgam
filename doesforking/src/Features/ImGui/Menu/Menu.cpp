@@ -31,53 +31,46 @@ void CMenu::DrawMenu()
 		ImVec2 vWindowSize = GetWindowSize();
 		ImVec2 vDrawPos = GetDrawPos();
 		auto pDrawList = GetWindowDrawList();
-		float flSize = H::Draw.Scale(140);
-		float flInset = H::Draw.Scale();
-		float flOffset = 0.f;
+		const float flHeader = H::Draw.Scale(78);
+
+		// terminal shell: sharp corners, accent rule, no sidebar
+		pDrawList->AddRectFilled(vDrawPos, vDrawPos + vWindowSize, F::Render.Background0, 0.f);
+		pDrawList->AddRectFilled(vDrawPos, vDrawPos + ImVec2(vWindowSize.x, H::Draw.Scale(2)), F::Render.Accent, 0.f);
+		pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flHeader - H::Draw.Scale(1)), vDrawPos + ImVec2(vWindowSize.x, flHeader), F::Render.Background2, 0.f);
+		pDrawList->AddRectFilled(vDrawPos + ImVec2(H::Draw.Scale(8), flHeader + H::Draw.Scale(4)), vDrawPos + ImVec2(vWindowSize.x - H::Draw.Scale(8), vWindowSize.y - H::Draw.Scale(8)), F::Render.Background1, 0.f);
 
 		Bind_t tBind;
 		if (!F::Binds.GetBind(CurrentBind, &tBind))
 			CurrentBind = DEFAULT_BIND;
 
-		if (CurrentBind != DEFAULT_BIND) // bind
+		PushFont(F::Render.FontMono);
+		SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(10) });
+		PushStyleColor(ImGuiCol_Text, F::Render.Accent.Value);
+		if (CurrentBind != DEFAULT_BIND)
+			FText(std::format("EDITING BIND // {}", TruncateText(tBind.m_sName, vWindowSize.x - H::Draw.Scale(200), F::Render.FontMono)).c_str(), {}, 0, F::Render.FontMono);
+		else
+			FText(std::format("{} // BENCH", Vars::Menu::CheatTitle.Value.empty() ? std::string("DOESFORKING") : Vars::Menu::CheatTitle.Value).c_str(), {}, 0, F::Render.FontMono);
+		PopStyleColor();
+
+		static std::string sSearch = "";
+		SetCursorPos({ vWindowSize.x - H::Draw.Scale(150), H::Draw.Scale(8) });
+		FInputText("Search...", sSearch, H::Draw.Scale(130), ImGuiInputTextFlags_None);
+		const bool bSearch = !sSearch.empty();
+		SetCursorPos({ vWindowSize.x - H::Draw.Scale(28), H::Draw.Scale(9) });
+		IconImage(ICON_MD_SEARCH);
+		if (CurrentBind != DEFAULT_BIND)
 		{
-			flOffset = H::Draw.Scale(60);
-			pDrawList->AddRectFilled(vDrawPos, vDrawPos + ImVec2(flSize - flInset, flOffset - flInset), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersTopLeft);
-			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset - flInset), vDrawPos + ImVec2(flSize - flInset, flOffset), F::Render.Background2);
-			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset), vDrawPos + ImVec2(flSize - flInset, vWindowSize.y), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersBottomLeft);
-
-			SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(11) });
-			FText("Editing bind", {}, 0, F::Render.FontRegular);
-			SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(35) });
-			PushStyleColor(ImGuiCol_Text, F::Render.Accent.Value);
-			FText(TruncateText(tBind.m_sName, flSize - H::Draw.Scale(28)).c_str(), {}, 0, F::Render.FontRegular);
-			PopStyleColor();
-
-			SetCursorPos({ flSize - H::Draw.Scale(31), H::Draw.Scale(6) });
+			SetCursorPos({ vWindowSize.x - H::Draw.Scale(24), H::Draw.Scale(34) });
 			if (IconButton(ICON_MD_CANCEL))
 				CurrentBind = DEFAULT_BIND;
 		}
-		else if (!Vars::Menu::CheatTitle.Value.empty()) // title
-		{
-			flOffset = H::Draw.Scale(36);
-			pDrawList->AddRectFilled(vDrawPos, vDrawPos + ImVec2(flSize - flInset, flOffset - flInset), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersTopLeft);
-			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset - flInset), vDrawPos + ImVec2(flSize - flInset, flOffset), F::Render.Background2);
-			pDrawList->AddRectFilled(vDrawPos + ImVec2(0, flOffset), vDrawPos + ImVec2(flSize - flInset, vWindowSize.y), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersBottomLeft);
+		PopFont();
 
-			SetCursorPos({ H::Draw.Scale(12), H::Draw.Scale(11) });
-			PushStyleColor(ImGuiCol_Text, F::Render.Accent.Value);
-			FText(TruncateText(Vars::Menu::CheatTitle.Value, flSize - H::Draw.Scale(28), F::Render.FontBold).c_str(), {}, 0, F::Render.FontBold);
-			PopStyleColor();
-		}
-		else
-			pDrawList->AddRectFilled(vDrawPos, vDrawPos + ImVec2(flSize - flInset, vWindowSize.y), F::Render.Background0, H::Draw.Scale(3), ImDrawFlags_RoundCornersLeft);
-
-		pDrawList->PushClipRect({ 0, 0 }, { GetIO().DisplaySize.x, GetIO().DisplaySize.y }, false);
-		RenderTwoToneBackground(flSize, {}, F::Render.Background1, F::Render.Background2, 0.f, false);
-		pDrawList->PopClipRect();
+		if (bSearch && IsMouseReleased(ImGuiMouseButton_Left) && IsMouseWithin(vDrawPos.x, vDrawPos.y, vWindowSize.x, flHeader))
+			sSearch = "";
 
 		static int iTab = 0, iAimbotTab = 0, iVisualsTab = 0, iLogsTab = 0, iSettingsTab = 0;
-		PushFont(F::Render.FontBold);
+		PushFont(F::Render.FontMono);
 		FTabs(
 			{
 				{ "AIMBOT", "GENERAL", "DRAW" },
@@ -88,31 +81,18 @@ void CMenu::DrawMenu()
 				{ "SETTINGS", "CONFIG", "BINDS", "MATERIALS", "MISC##" },
 			},
 			{ &iTab, &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab },
-			{ flSize - H::Draw.Scale(16), H::Draw.Scale(36) },
-			{ H::Draw.Scale(8), H::Draw.Scale(8) + flOffset },
-			FTabsEnum::Vertical | FTabsEnum::HorizontalIcons | FTabsEnum::AlignLeft | FTabsEnum::BarLeft,
+			{ H::Draw.Scale(116), H::Draw.Scale(34) },
+			{ H::Draw.Scale(8), flHeader - H::Draw.Scale(36) },
+			FTabsEnum::VerticalIcons | FTabsEnum::AlignCenter | FTabsEnum::BarBottom,
 			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS } },
-			{ H::Draw.Scale(10), 0 }, {},
-			{}, { H::Draw.Scale(22), 0 }
+			{}, {}, {}, {}, 0.f, 2.f
 		);
 		PopFont();
 
-		static std::string sSearch = "";
-		SetCursorPos({ H::Draw.Scale(8), vWindowSize.y - H::Draw.Scale(37) });
-		FInputText("Search...", sSearch, H::Draw.Scale(123), ImGuiInputTextFlags_None);
-		bool bSearch = /*IsItemFocused() ||*/ !sSearch.empty();
-		if (!bSearch || FCalcTextSize(sSearch.c_str()).x < 86.f)
-		{
-			SetCursorPos({ H::Draw.Scale(109), vWindowSize.y - H::Draw.Scale(31) });
-			IconImage(ICON_MD_SEARCH);
-		}
-		if (bSearch && IsMouseReleased(ImGuiMouseButton_Left) && IsMouseWithin(vDrawPos.x, vDrawPos.y, H::Draw.Scale(140), vWindowSize.y - H::Draw.Scale(45)))
-			sSearch = "";
-
-		SetCursorPos({ flSize, 0 });
+		SetCursorPos({ H::Draw.Scale(16), flHeader + H::Draw.Scale(12) });
 		PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0);
 		PushStyleVar(ImGuiStyleVar_WindowPadding, { H::Draw.Scale(8), H::Draw.Scale(8) });
-		if (BeginChild("Page", { vWindowSize.x - flSize, vWindowSize.y }, ImGuiChildFlags_AlwaysUseWindowPadding))
+		if (BeginChild("Page", { vWindowSize.x - H::Draw.Scale(24), vWindowSize.y - flHeader - H::Draw.Scale(20) }, ImGuiChildFlags_AlwaysUseWindowPadding))
 		{
 			if (!bSearch)
 			{
