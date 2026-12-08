@@ -486,11 +486,11 @@ NAMESPACE_BEGIN(Vars)
 		CVarEnum(PitchFake, "Fake pitch", 0, NONE, nullptr,
 			VA_LIST("None", "Up", "Down", "Jitter", "Reverse jitter"),
 			None, Up, Down, Jitter, ReverseJitter);
-		Enum(Yaw, Forward, Left, Right, Backwards, Edge, Jitter, Spin);
+		Enum(Yaw, Forward, Left, Right, Backwards, Edge, Jitter, Spin, Angled);
 		CVarValues(YawReal, "Real yaw", 0, NONE, nullptr,
-			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin");
+			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Angled");
 		CVarValues(YawFake, "Fake yaw", 0, NONE, nullptr,
-			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin");
+			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Angled");
 		Enum(YawMode, View, Target);
 		CVarValues(RealYawBase, "Real base", 0, NONE, nullptr,
 			"View", "Target");
@@ -500,6 +500,8 @@ NAMESPACE_BEGIN(Vars)
 		CVar(FakeYawOffset, "Fake offset", 0.f, SLIDER_CLAMP | SLIDER_PRECISION, -180.f, 180.f, 5.f);
 		CVar(RealYawValue, "Real value", 90.f, SLIDER_CLAMP | SLIDER_PRECISION, -180.f, 180.f, 5.f);
 		CVar(FakeYawValue, "Fake value", -90.f, SLIDER_CLAMP | SLIDER_PRECISION, -180.f, 180.f, 5.f);
+		CVar(RealYawAngle, "Real angled", 135.f, SLIDER_CLAMP | SLIDER_PRECISION, -180.f, 180.f, 5.f);
+		CVar(FakeYawAngle, "Fake angled", -135.f, SLIDER_CLAMP | SLIDER_PRECISION, -180.f, 180.f, 5.f);
 		CVar(SpinSpeed, "Spin speed", 15.f, SLIDER_PRECISION, -30.f, 30.f);
 		CVar(MinWalk, "Minwalk", true);
 		CVar(HidePitchOnShot, "Hide pitch on shot", false);
