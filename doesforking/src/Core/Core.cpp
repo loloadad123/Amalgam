@@ -3,7 +3,6 @@
 #include "../SDK/SDK.h"
 #include "../BytePatches/BytePatches.h"
 #include "../Features/Configs/Configs.h"
-#include "../Features/Music/Music.h"
 #include "../Features/ImGui/Menu/Menu.h"
 #include "../Features/EnginePrediction/EnginePrediction.h"
 #include "../Features/Visuals/Materials/Materials.h"
@@ -116,7 +115,6 @@ void CCore::Load()
 	F::Materials.LoadMaterials();
 	H::Fonts.Reload();
 	F::Configs.LoadConfig(F::Configs.m_sCurrentConfig, false);
-	F::Music.Initialize();
 
 	SDK::Output("doesforking", "Loaded", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
 }
@@ -128,8 +126,6 @@ void CCore::Loop()
 		bool bShouldUnload = U::KeyHandler.Down(VK_F11, true) && SDK::IsGameWindowInFocus() || m_bUnload;
 		if (bShouldUnload)
 			break;
-
-		F::Music.Update();
 
 		Sleep(15);
 	}
