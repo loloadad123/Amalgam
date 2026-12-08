@@ -194,39 +194,6 @@ bool CAutoDetonate::Check(CTFPlayer* pLocal, CUserCmd* pCmd, EntityEnum::EntityE
 
 void CAutoDetonate::Run(CTFPlayer* pLocal, CUserCmd* pCmd)
 {
-	if (Vars::Misc::Movement::AutoStickyJump.Value && pLocal->IsAlive()
-		&& (!pLocal->m_hGroundEntity() || G::OriginalCmd.buttons & IN_JUMP))
-	{
-		for (auto pSticky : H::Entities.GetGroup(EntityEnum::LocalStickies))
-		{
-			if (!pSticky->IsValid())
-				continue;
-
-			float flRadius = 0.f; CTFWeaponBase* pLauncher = nullptr;
-			if (!GetRadius(EntityEnum::LocalStickies, pSticky, flRadius, pLauncher))
-				continue;
-
-			const Vec3 vOrigin = GetOrigin(pSticky, EntityEnum::LocalStickies);
-			if (pLocal->GetAbsOrigin().To2D().DistToSqr(vOrigin.To2D()) > powf(TF_ROCKET_RADIUS * 1.25f, 2))
-				continue;
-
-			Vec3 vDir = (pLocal->GetAbsOrigin() - vOrigin).To2D();
-			if (vDir.IsZero())
-			{
-				Vec3 vForward;
-				Math::AngleVectors(pCmd->viewangles, &vForward);
-				vDir = vForward.To2D();
-			}
-
-			Vec3 vAngles = Math::VectorAngles(vDir);
-			SDK::FixMovement(pCmd, vAngles);
-			pCmd->viewangles = vAngles;
-			G::PSilentAngles = true;
-			pCmd->buttons |= IN_ATTACK2;
-			return;
-		}
-	}
-
 	if (!Vars::Aimbot::Projectile::AutoDetonate.Value)
 		return;
 
