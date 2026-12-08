@@ -402,3 +402,38 @@ bool CAimbotGlobal::ValidBomb(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CBaseEn
 
 	return false;
 }
+void CAimbotGlobal::Trigger(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* pCmd)
+{
+	if (!Vars::Aimbot::General::Trigger.Value || !pLocal || !pWeapon)
+		return;
+	if (!pLocal->IsAlive() || G::Attacking || G::Reloading)
+		return;
+	if (G::PrimaryWeaponType != EWeaponType::HITSCAN)
+		return;
+
+	static int iLastFireTick = -1000;
+	const int iDelay = TIME_TO_TICKS(Vars::Aimbot::General::TriggerDelay.Value / 1000.f);
+	if (pLocal->m_nTickBase() - iLastFireTick < iDelay)
+		return;
+
+	Vec3 vForward;
+	Math::AngleVectors(I::EngineClient->GetViewAngles(), &vForward);
+
+	const Vec3 vEye = pLocal->GetShootPos();
+	CGameTrace trace = {};
+	CTraceFilterHitscan filter = {};
+	filter.pSkip = pLocal;
+
+	SDK::Trace(vEye, vEye + vForward * MAX_TRACE_LENGTH, MASK_SHOT, &filter, &trace);
+
+	auto pTarget = trace.m_pEnt ? trace.m_pEnt->As<CTFPlayer>() : nullptr;
+	if (!pTarget || !pTarget->IsPlayer() || !pTarget->IsAlive())
+		return;
+	if (pTarget->m_iTeamNum() == pLocal->m_iTeamNum() && !SDK::FriendlyFire())
+		return;
+	if (ShouldIgnore(pTarget, pLocal, pWeapon, 0, Vars::Aimbot::General::Target.Value, 0))
+		return;
+
+	pCmd->buttons |= IN_ATTACK;
+	iLastFireTick = pLocal->m_nTickBase();
+}

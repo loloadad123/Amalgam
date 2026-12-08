@@ -270,6 +270,8 @@ NAMESPACE_BEGIN(Vars)
 			CVar(AssistStrength, "Assist strength", 25.f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 100.f, 1.f, "%g%%");
 			CVar(TickTolerance, "Tick tolerance", 4, SLIDER_CLAMP, 0, 21);
 			CVar(AutoShoot, "Auto shoot", true);
+			CVar(Trigger, "Trigger", false);
+			CVar(TriggerDelay, "Trigger delay", 0.f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 200.f, 10.f, "%.0f ms");
 			CVar(FOVCircle, "FOV Circle", true, VISUAL);
 			CVar(LeadAndRestrict, "Lead and restrict", false, VISUAL);
 			CVar(NoSpread, "No spread", false);
