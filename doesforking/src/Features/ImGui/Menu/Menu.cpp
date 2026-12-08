@@ -31,7 +31,7 @@ void CMenu::DrawMenu()
 		ImVec2 vWindowSize = GetWindowSize();
 		ImVec2 vDrawPos = GetDrawPos();
 		auto pDrawList = GetWindowDrawList();
-		const float flHeader = H::Draw.Scale(78);
+		const float flHeader = H::Draw.Scale(104);
 
 		// terminal shell: sharp corners, accent rule, no sidebar
 		pDrawList->AddRectFilled(vDrawPos, vDrawPos + vWindowSize, F::Render.Background0, 0.f);
@@ -73,20 +73,47 @@ void CMenu::DrawMenu()
 		PushFont(F::Render.FontMono);
 		FTabs(
 			{
-				{ "AIMBOT", "GENERAL", "DRAW" },
+				{ "AIMBOT" },
 				{ "HVH" },
-				{ "VISUALS", "ESP", "MISC##", "MENU" },
+				{ "VISUALS" },
 				{ "MISC" },
-				{ "LOGS", "PLAYERLIST", "SETTINGS##", "OUTPUT" },
-				{ "SETTINGS", "CONFIG", "BINDS", "MATERIALS", "MISC##" },
+				{ "LOGS" },
+				{ "SETTINGS" },
 			},
-			{ &iTab, &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab },
-			{ H::Draw.Scale(116), H::Draw.Scale(34) },
-			{ H::Draw.Scale(8), flHeader - H::Draw.Scale(36) },
+			{ &iTab },
+			{ H::Draw.Scale(116), H::Draw.Scale(30) },
+			{ H::Draw.Scale(8), H::Draw.Scale(38) },
 			FTabsEnum::VerticalIcons | FTabsEnum::AlignCenter | FTabsEnum::BarBottom,
 			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS } },
 			{}, {}, {}, {}, 0.f, 2.f
 		);
+
+		// sub-tabs on their own row - keeps top-level buttons from overlapping
+		int* pSubVar = nullptr;
+		const char* vSubEntries[6][5] = {
+			{ "GENERAL", "DRAW" },
+			{ nullptr },
+			{ "ESP", "MISC##", "MENU" },
+			{ nullptr },
+			{ "PLAYERLIST", "SETTINGS##", "OUTPUT" },
+			{ "CONFIG", "BINDS", "MATERIALS", "MISC##" }
+		};
+		int* pSubVars[6] = { &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab };
+
+		if (pSubVars[iTab])
+		{
+			pSubVar = pSubVars[iTab];
+			SetCursorPos({ H::Draw.Scale(16), H::Draw.Scale(72) });
+			for (int j = 0; j < 5 && vSubEntries[iTab][j]; j++)
+			{
+				PushID(j);
+				PushStyleColor(ImGuiCol_Text, *pSubVar == j ? F::Render.Accent.Value : F::Render.Inactive.Value);
+				if (FButton(vSubEntries[iTab][j], FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 24 }))
+					*pSubVar = j;
+				PopStyleColor();
+				PopID();
+			}
+		}
 		PopFont();
 
 		SetCursorPos({ H::Draw.Scale(16), flHeader + H::Draw.Scale(12) });
