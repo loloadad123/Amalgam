@@ -83,7 +83,7 @@ void CMenu::DrawMenu()
 				{ "MUSIC" },
 			},
 			{ &iTab },
-			{ H::Draw.Scale(100), H::Draw.Scale(30) },
+			{ H::Draw.Scale(92), H::Draw.Scale(30) },
 			{ H::Draw.Scale(8), H::Draw.Scale(38) },
 			FTabsEnum::VerticalIcons | FTabsEnum::AlignCenter | FTabsEnum::BarBottom,
 			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS }, { ICON_MD_MUSIC_NOTE } },
@@ -1359,7 +1359,6 @@ void CMenu::MenuMisc(int iTab)
 						FSlider(Vars::Misc::Movement::AutoStrafeMaxDelta, FSliderEnum::Right);
 					}
 					PopTransparent();
-					FToggle(Vars::Misc::Movement::Bunnyhop, FToggleEnum::Left);
 					FToggle(Vars::Misc::Movement::EdgeJump, FToggleEnum::Right);
 					FToggle(Vars::Misc::Movement::AutoJumpbug, FToggleEnum::Left); // this is unreliable without setups, do not depend on it!
 					FToggle(Vars::Misc::Movement::BreakJump, FToggleEnum::Right);

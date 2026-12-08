@@ -115,6 +115,8 @@ float CAntiAim::GetYawOffset(CTFPlayer* pEntity, bool bFake)
 	case Vars::AntiAim::YawEnum::Jitter: return (bFake ? Vars::AntiAim::FakeYawValue.Value : Vars::AntiAim::RealYawValue.Value) * iJitter;
 	case Vars::AntiAim::YawEnum::Spin: return fmod(I::GlobalVars->tickcount * Vars::AntiAim::SpinSpeed.Value + 180.f, 360.f) - 180.f;
 	case Vars::AntiAim::YawEnum::Angled: return bFake ? Vars::AntiAim::FakeYawAngle.Value : Vars::AntiAim::RealYawAngle.Value;
+	case Vars::AntiAim::YawEnum::Cross: return bFake ? -45.f : 45.f;
+	case Vars::AntiAim::YawEnum::Wide: return bFake ? -150.f : 150.f;
 	}
 	return 0.f;
 }

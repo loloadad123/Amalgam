@@ -86,7 +86,7 @@ static inline void HandleMovement(CTFPlayer* pPlayer, MoveData* pLastRecord, Mov
 	case MoveEnum::Ground:
 		if (!bLocal)
 			break;
-		else if (Vars::Misc::Movement::AutoStrafe.Value || Vars::Misc::Movement::Bunnyhop.Value && G::OriginalCmd.buttons & IN_JUMP)
+		else if (Vars::Misc::Movement::AutoStrafe.Value || G::OriginalCmd.buttons & IN_JUMP)
 			tCurRecord.m_vDirection = tCurRecord.m_vVelocity.Normalized2D() * 520.f, tCurRecord.m_bInputDirection = false;
 		break;
 	case MoveEnum::Air:
@@ -231,7 +231,7 @@ bool CMovementSimulation::Initialize(CBaseEntity* pEntity, MoveStorage& tMoveSto
 		else
 			pPlayer->m_hGroundEntity() = nullptr; // fix for velocity.z being set to 0 even if in air
 	}
-	else if (Vars::Misc::Movement::Bunnyhop.Value && G::OriginalCmd.buttons & IN_JUMP)
+	else if (G::OriginalCmd.buttons & IN_JUMP)
 		tMoveStorage.m_bBunnyHop = true;
 
 	// setup move data

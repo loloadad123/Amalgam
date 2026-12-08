@@ -486,11 +486,11 @@ NAMESPACE_BEGIN(Vars)
 		CVarEnum(PitchFake, "Fake pitch", 0, NONE, nullptr,
 			VA_LIST("None", "Up", "Down", "Jitter", "Reverse jitter"),
 			None, Up, Down, Jitter, ReverseJitter);
-		Enum(Yaw, Forward, Left, Right, Backwards, Edge, Jitter, Spin, Angled);
+		Enum(Yaw, Forward, Left, Right, Backwards, Edge, Jitter, Spin, Angled, Cross, Wide);
 		CVarValues(YawReal, "Real yaw", 0, NONE, nullptr,
-			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Angled");
+			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Angled", "Cross", "Wide");
 		CVarValues(YawFake, "Fake yaw", 0, NONE, nullptr,
-			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Angled");
+			"Forward", "Left", "Right", "Backwards", "Edge", "Jitter", "Spin", "Angled", "Cross", "Wide");
 		Enum(YawMode, View, Target);
 		CVarValues(RealYawBase, "Real base", 0, NONE, nullptr,
 			"View", "Target");
@@ -719,7 +719,6 @@ NAMESPACE_BEGIN(Vars)
 				Off, Legit, Directional, CSGO);
 			CVar(AutoStrafeTurnScale, VA_LIST("Turn scale", "Auto strafe turn scale"), 0.5f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 1.f, 0.1f);
 			CVar(AutoStrafeMaxDelta, VA_LIST("Max delta", "Auto strafe max delta"), 180.f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 180.f, 5.f);
-			CVar(Bunnyhop, "Bunnyhop", false);
 			CVar(EdgeJump, "Edge jump", false);
 			CVar(AutoJumpbug, "Auto jumpbug", false);
 			CVar(BreakJump, "Break jump", false);

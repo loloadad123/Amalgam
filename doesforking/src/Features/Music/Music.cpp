@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdarg>
 #include <cstdio>
+#include <cstdlib>
 #include <filesystem>
 #include <windows.h>
 #include <mciapi.h>
@@ -40,6 +41,16 @@ namespace
 		if (std::filesystem::exists(tWorking))
 			return tWorking;
 
+		if (const char* szProfile = std::getenv("USERPROFILE"))
+		{
+			std::filesystem::path tProfile = std::filesystem::path(szProfile)
+				/ L"Documents"
+				/ L"\u041F\u0440\u043E\u0435\u043A\u0442 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E"
+				/ "doesforking" / "music";
+			if (std::filesystem::exists(tProfile))
+				return tProfile;
+		}
+
 		std::filesystem::path tLocal = std::filesystem::current_path() / "music";
 		if (std::filesystem::exists(tLocal))
 			return tLocal;
@@ -71,7 +82,11 @@ void CMusic::Refresh()
 
 	auto tPath = GetMusicPath();
 	if (tPath.empty())
+	{
+		SDK::Output("Music", "Music folder not found - put it next to the DLL", ERROR_COLOR,
+			OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_CANCEL);
 		return;
+	}
 
 	std::error_code tError;
 	for (const auto& tEntry : std::filesystem::directory_iterator(tPath, tError))

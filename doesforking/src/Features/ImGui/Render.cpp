@@ -123,7 +123,7 @@ void CRender::LoadStyle()
 	style.FramePadding = { 0, 0 };
 	style.FrameRounding = 0.f;
 	style.ItemInnerSpacing = { 0, 0 };
-	style.ItemSpacing = { H::Draw.Scale(8), H::Draw.Scale(5) };
+	style.ItemSpacing = { H::Draw.Scale(3), H::Draw.Scale(2) };
 	style.PopupBorderSize = 0.f;
 	style.PopupRounding = 0.f;
 	style.ScrollbarSize = 6.f + H::Draw.Scale(3);
