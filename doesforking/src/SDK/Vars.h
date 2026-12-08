@@ -713,8 +713,8 @@ NAMESPACE_BEGIN(Vars)
 	NAMESPACE_BEGIN(Misc)
 		NAMESPACE_BEGIN(Movement)
 			CVarEnum(AutoStrafe, "Auto strafe", 0, NONE, nullptr,
-				VA_LIST("Off", "Legit", "Directional"),
-				Off, Legit, Directional);
+				VA_LIST("Off", "Legit", "Directional", "CS:GO HvH"),
+				Off, Legit, Directional, CSGO);
 			CVar(AutoStrafeTurnScale, VA_LIST("Turn scale", "Auto strafe turn scale"), 0.5f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 1.f, 0.1f);
 			CVar(AutoStrafeMaxDelta, VA_LIST("Max delta", "Auto strafe max delta"), 180.f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 180.f, 5.f);
 			CVar(Bunnyhop, "Bunnyhop", false);
@@ -821,14 +821,6 @@ NAMESPACE_BEGIN(Vars)
 			CVar(AllowInspect, "Allow inspect", false);
 		NAMESPACE_END(Sound)
 
-		NAMESPACE_BEGIN(Sound)
-			CVarEnum(Block, VA_LIST("Block", "Sound block"), 0b0000, DROPDOWN_MULTI, nullptr,
-				VA_LIST("Footsteps", "Noisemaker", "Frying pan", "Water"),
-				Footsteps = 1 << 0, Noisemaker = 1 << 1, FryingPan = 1 << 2, Water = 1 << 3);
-			CVar(HitsoundAlways, "Hitsound always", false);
-			CVar(RemoveDSP, "Remove DSP", false);
-			CVar(GiantWeaponSounds, "Giant weapon sounds", false);
-		NAMESPACE_END(Sound)
 	NAMESPACE_END(Misc)
 
 	NAMESPACE_BEGIN(Logging)

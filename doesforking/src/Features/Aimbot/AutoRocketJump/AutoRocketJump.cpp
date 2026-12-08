@@ -53,7 +53,7 @@ bool CAutoRocketJump::SetAngles(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUser
 		MoveStorage tMoveStorage;
 		if (F::MoveSim.Initialize(pLocal, tMoveStorage, false))
 		{
-			for (int n = 1; n < 10; n++)
+			for (int n = 1; n < 14; n++)
 			{
 				F::MoveSim.RunTick(tMoveStorage);
 				if (!pLocal->IsOnGround() || pLocal->IsSwimming())
@@ -159,7 +159,7 @@ void CAutoRocketJump::Run(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* p
 				filter.pSkip = pLocal;
 
 				Vec3 vNew = F::ProjSim.GetOrigin();
-				for (int n = 1; n < 10; n++)
+				for (int n = 1; n < 14; n++)
 				{
 					F::MoveSim.RunTick(tMoveStorage);
 					if (n <= iSkip || n == 1 && G::Reloading)

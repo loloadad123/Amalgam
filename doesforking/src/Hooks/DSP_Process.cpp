@@ -7,6 +7,5 @@ MAKE_HOOK(DSP_Process, S::DSP_Process(), void,
 {
 	DEBUG_RETURN(DSP_Process, idsp, pbfront, pbrear, pbcenter, sampleCount);
 
-	if (!Vars::Misc::Sound::RemoveDSP.Value)
-		CALL_ORIGINAL(idsp, pbfront, pbrear, pbcenter, sampleCount);
+	CALL_ORIGINAL(idsp, pbfront, pbrear, pbcenter, sampleCount);
 }

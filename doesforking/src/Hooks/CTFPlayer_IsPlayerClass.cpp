@@ -8,11 +8,5 @@ MAKE_HOOK(CTFPlayer_IsPlayerClass, S::CTFPlayer_IsPlayerClass(), bool,
 {
 	DEBUG_RETURN(CTFPlayer_IsPlayerClass, rcx, iClass);
 
-	const auto dwRetAddr = uintptr_t(_ReturnAddress());
-	static const auto dwDesired = S::CDamageAccountPanel_DisplayDamageFeedback_IsPlayerClass_Call();
-
-	if (dwRetAddr == dwDesired && Vars::Misc::Sound::HitsoundAlways.Value)
-		return false;
-
 	return CALL_ORIGINAL(rcx, iClass);
 }

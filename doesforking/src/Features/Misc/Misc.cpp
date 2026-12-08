@@ -60,14 +60,14 @@ void CMisc::AutoJump(CTFPlayer* pLocal, CUserCmd* pCmd)
 	static bool bStaticAttempted = false, bStaticValid = false;
 	bool bLastAttempted = bStaticAttempted, bLastValid = bStaticValid;
 	bool bCurrAttempted = bStaticAttempted = G::OriginalCmd.buttons & IN_JUMP, bCurrValid = bStaticValid = pLocal->m_hGroundEntity() && !pLocal->IsDucking();
-	if (!bCurrValid || bCurrValid && G::LastUserCmd->buttons & IN_JUMP)
+	if (!bCurrValid || bCurrValid && G::LastUserCmd->buttons & IN_JUMP && !(G::OriginalCmd.buttons & IN_JUMP))
 		pCmd->buttons &= ~IN_JUMP;
 
 	static float flLastAttempt = 0.f;
 	bool bPressed = bCurrAttempted && !bLastAttempted;
 	bool bParachute = SDK::AttribHookValue(0, "parachute_attribute", pLocal) && !pLocal->InCond(TF_COND_PARACHUTE_ACTIVE);
 	bool bAllow = !bParachute || G::OriginalCmd.buttons & IN_DUCK; // evil we don't want to manual
-	bool bManual = bAllow && (bPressed || bParachute && I::GlobalVars->curtime < flLastAttempt + 0.1f);
+	bool bManual = bAllow && (bPressed || G::OriginalCmd.buttons & IN_JUMP || bParachute && I::GlobalVars->curtime < flLastAttempt + 0.1f);
 	if (bPressed && !bCurrValid)
 		flLastAttempt = I::GlobalVars->curtime;
 	if (bManual)
@@ -167,6 +167,21 @@ void CMisc::AutoStrafe(CTFPlayer* pLocal, CUserCmd* pCmd)
 
 		pCmd->forwardmove = flCosRot * flForward - flSinRot * flSide;
 		pCmd->sidemove = flSinRot * flForward + flCosRot * flSide;
+		break;
+	}
+	case Vars::Misc::Movement::AutoStrafeEnum::CSGO:
+	{
+		static auto cl_sidespeed = H::ConVars.FindVar("cl_sidespeed");
+		const float flSideSpeed = cl_sidespeed->GetFloat();
+		static bool bLeft = false;
+
+		if (pCmd->mousedx)
+			pCmd->sidemove = pCmd->mousedx > 0 ? flSideSpeed : -flSideSpeed;
+		else
+			pCmd->sidemove = (bLeft = !bLeft) ? flSideSpeed : -flSideSpeed;
+
+		pCmd->forwardmove = 0.f;
+		break;
 	}
 	}
 }
