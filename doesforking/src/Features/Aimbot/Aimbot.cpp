@@ -56,7 +56,7 @@ void CAimbot::RunMain(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* pCmd)
 		G::AimPoint = {};
 
 	F::AutoRocketJump.Run(pLocal, pWeapon, pCmd);
-	if (!ShouldRun(pLocal, pWeapon, pCmd))
+	if (!ShouldRun(pLocal, pWeapon, pCmd) || F::AutoRocketJump.IsRunning())
 		return;
 
 	F::AutoDetonate.Run(pLocal, pCmd);

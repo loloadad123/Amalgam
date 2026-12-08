@@ -1,6 +1,7 @@
 #include "AimbotGlobal.h"
 
 #include "../Aimbot.h"
+#include "../AutoRocketJump/AutoRocketJump.h"
 #include "../../Players/PlayerUtils.h"
 #include "../../Ticks/Ticks.h"
 #include "../../EnginePrediction/EnginePrediction.h"
@@ -406,7 +407,7 @@ void CAimbotGlobal::Trigger(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd*
 {
 	if (!Vars::Aimbot::General::Trigger.Value || !pLocal || !pWeapon)
 		return;
-	if (!pLocal->IsAlive() || G::Attacking || G::Reloading)
+	if (!pLocal->IsAlive() || G::Attacking || G::Reloading || F::AutoRocketJump.IsRunning())
 		return;
 	if (G::PrimaryWeaponType != EWeaponType::HITSCAN)
 		return;
