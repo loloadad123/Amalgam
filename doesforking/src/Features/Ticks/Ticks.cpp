@@ -429,13 +429,13 @@ void CTicks::Draw(CTFPlayer* pLocal)
 	if (m_iWait)
 		H::Draw.StringOutlined(fFont, dtPos.x, dtPos.y + fFont.m_nTall + H::Draw.Scale(18, Scale_Round) + 1, Vars::Menu::Theme::Active.Value, Vars::Menu::Theme::Background.Value, ALIGN_TOP, "Not Ready");
 
-	H::Draw.LineRoundRect(iPosX, iPosY, iSizeX, iSizeY, H::Draw.Scale(4, Scale_Round), Vars::Menu::Theme::Accent.Value, 16);
+	H::Draw.LineRoundRect(iPosX, iPosY, iSizeX, iSizeY, 0.f, Vars::Menu::Theme::Accent.Value, 16);
 	if (flRatio)
 	{
 		iSizeX -= H::Draw.Scale(2, Scale_Ceil) * 2, iSizeY -= H::Draw.Scale(2, Scale_Ceil) * 2;
 		iPosX += H::Draw.Scale(2, Scale_Round), iPosY += H::Draw.Scale(2, Scale_Round);
 		H::Draw.StartClipping(iPosX, iPosY, iSizeX * flRatio, iSizeY);
-		H::Draw.FillRoundRect(iPosX, iPosY, iSizeX, iSizeY, H::Draw.Scale(3, Scale_Round), Vars::Menu::Theme::Accent.Value, 16);
+		H::Draw.FillRoundRect(iPosX, iPosY, iSizeX, iSizeY, 0.f, Vars::Menu::Theme::Accent.Value, 16);
 		H::Draw.EndClipping();
 	}
 }
