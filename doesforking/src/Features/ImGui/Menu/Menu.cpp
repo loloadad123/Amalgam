@@ -3,6 +3,7 @@
 #include "Components.h"
 #include "../Notifications/Notifications.h"
 #include "../../Configs/Configs.h"
+#include "../../Music/Music.h"
 #include "../../Binds/Binds.h"
 #include "../../Visuals/Groups/Groups.h"
 #include "../../Players/PlayerUtils.h"
@@ -79,26 +80,28 @@ void CMenu::DrawMenu()
 				{ "MISC" },
 				{ "LOGS" },
 				{ "SETTINGS" },
+				{ "MUSIC" },
 			},
 			{ &iTab },
-			{ H::Draw.Scale(116), H::Draw.Scale(30) },
+			{ H::Draw.Scale(100), H::Draw.Scale(30) },
 			{ H::Draw.Scale(8), H::Draw.Scale(38) },
 			FTabsEnum::VerticalIcons | FTabsEnum::AlignCenter | FTabsEnum::BarBottom,
-			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS } },
+			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS }, { ICON_MD_MUSIC_NOTE } },
 			{}, {}, {}, {}, 0.f, 2.f
 		);
 
 		// sub-tabs on their own row - keeps top-level buttons from overlapping
 		int* pSubVar = nullptr;
-		const char* vSubEntries[6][5] = {
+		const char* vSubEntries[7][5] = {
 			{ "GENERAL", "DRAW" },
 			{ nullptr },
 			{ "ESP", "MISC##", "MENU" },
 			{ nullptr },
 			{ "PLAYERLIST", "SETTINGS##", "OUTPUT" },
-			{ "CONFIG", "BINDS", "MATERIALS", "MISC##" }
+			{ "CONFIG", "BINDS", "MATERIALS", "MISC##" },
+			{ nullptr }
 		};
-		int* pSubVars[6] = { &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab };
+		int* pSubVars[7] = { &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab, nullptr };
 
 		if (pSubVars[iTab])
 		{
@@ -131,6 +134,7 @@ void CMenu::DrawMenu()
 				case 3: MenuMisc(); break;
 				case 4: MenuLogs(iLogsTab); break;
 				case 5: MenuSettings(iSettingsTab); break;
+				case 6: MenuMusic(); break;
 				}
 			}
 			else
@@ -3778,6 +3782,48 @@ void CMenu::MenuSearch(std::string sSearch)
 	}
 	if (uLastSection)
 		EndSection();
+}
+
+void CMenu::MenuMusic()
+{
+	using namespace ImGui;
+
+	if (BeginTable("MusicTable", 1))
+	{
+		TableNextColumn();
+		{
+			if (Section("Playlist"))
+			{
+				if (FButton("Refresh", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 24 }))
+					F::Music.Refresh();
+				if (FButton("Prev", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 24 }))
+					F::Music.Prev();
+				if (FButton("Stop", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 24 }))
+					F::Music.Stop();
+				if (FButton("Next", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 24 }))
+					F::Music.Next();
+
+				if (F::Music.m_vTracks.empty())
+				{
+					FText("No tracks found in the music folder.", { 5, 5 });
+				}
+				else
+				{
+					for (size_t i = 0; i < F::Music.m_vTracks.size(); i++)
+					{
+						PushID(int(i));
+						const bool bCurrent = i == F::Music.m_iCurrent && F::Music.m_bPlaying;
+						PushStyleColor(ImGuiCol_Text, bCurrent ? F::Render.Accent.Value : F::Render.Active.Value);
+						if (FButton(F::Music.m_vTracks[i].m_sName.c_str(), FButtonEnum::None, { 0, 24 }))
+							F::Music.Play(i);
+						PopStyleColor();
+						PopID();
+					}
+				}
+			} EndSection();
+		}
+		EndTable();
+	}
 }
 #pragma endregion
 
