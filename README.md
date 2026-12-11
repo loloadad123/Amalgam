@@ -18,7 +18,7 @@
 
   <sub>AVX2 may be faster than SSE2 though not all CPUs support it (`Steam > Help > System Information > Processor Information > AVX2`). Freetype uses freetype as the text rasterizer and includes some custom fonts, which results in better looking text but larger DLL sizes. </sub>
   <br><br>
-  <sub>All builds are attached to the [latest release](https://github.com/loloadad123/Amalgam/releases). </sub>
+  <sub>All builds are attached to the [latest release](https://github.com/loloadad123/Amalgam/releases). Launcher: download `byakaDLhook-loader.zip` and run `loader.bat`. </sub>
 
   ##
 
