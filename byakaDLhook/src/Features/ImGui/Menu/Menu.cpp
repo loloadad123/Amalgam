@@ -1236,6 +1236,7 @@ void CMenu::MenuVisuals(int iTab)
 					}
 					PopTransparent();
 					FToggle(Vars::Visuals::Viewmodel::HideHands, FToggleEnum::Left);
+					FToggle(Vars::Visuals::Viewmodel::WeaponOutline, FToggleEnum::Right);
 				} EndSection();
 				if (Section("World"))
 				{
@@ -1364,6 +1365,7 @@ void CMenu::MenuMisc(int iTab)
 					FToggle(Vars::Misc::Movement::AutoJumpbug, FToggleEnum::Left); // this is unreliable without setups, do not depend on it!
 					FToggle(Vars::Misc::Movement::BreakJump, FToggleEnum::Right);
 					FToggle(Vars::Misc::Movement::AutoRocketJump, FToggleEnum::Left);
+					FToggle(Vars::Misc::Movement::TrolldierBhop, FToggleEnum::Right);
 					FToggle(Vars::Misc::Movement::AutoCTap, FToggleEnum::Right);
 					FToggle(Vars::Misc::Movement::AutoFaNJump, FToggleEnum::Left);
 					FToggle(Vars::Misc::Movement::AutoRevJump, FToggleEnum::Right);

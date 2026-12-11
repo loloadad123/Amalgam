@@ -248,6 +248,13 @@ void CAutoRocketJump::Run(CTFPlayer* pLocal, CTFWeaponBase* pWeapon, CUserCmd* p
 		m_iFrame++;
 		pCmd->buttons &= ~IN_JUMP;
 
+		if (Vars::Misc::Movement::TrolldierBhop.Value)
+		{
+			pCmd->buttons |= IN_JUMP;
+			static auto cl_forwardspeed = H::ConVars.FindVar("cl_forwardspeed");
+			pCmd->forwardmove = cl_forwardspeed ? cl_forwardspeed->GetFloat() : 450.f;
+		}
+
 		if (m_iFrame == 1)
 		{
 			if (!bBeggars)

@@ -597,6 +597,7 @@ NAMESPACE_BEGIN(Vars)
 			CVar(CrosshairAim, "Crosshair aim", false, VISUAL);
 			CVar(ViewmodelAim, "Viewmodel aim", false, VISUAL);
 			CVar(HideHands, "Hide hands", false, VISUAL);
+			CVar(WeaponOutline, "Viewmodel outline", false, VISUAL);
 			CVar(OffsetX, VA_LIST("Offset X", "Viewmodel offset X"), 0.f, VISUAL | SLIDER_PRECISION, -45.f, 45.f, 5.f);
 			CVar(OffsetY, VA_LIST("Offset Y", "Viewmodel offset Y"), 0.f, VISUAL | SLIDER_PRECISION, -45.f, 45.f, 5.f);
 			CVar(OffsetZ, VA_LIST("Offset Z", "Viewmodel offset Z"), 0.f, VISUAL | SLIDER_PRECISION, -45.f, 45.f, 5.f);
@@ -724,6 +725,7 @@ NAMESPACE_BEGIN(Vars)
 			CVar(AutoJumpbug, "Auto jumpbug", false);
 			CVar(BreakJump, "Break jump", false);
 			CVar(AutoRocketJump, "Auto rocket jump", false);
+			CVar(TrolldierBhop, "Trolldier bhop", false);
 			CVar(AutoCTap, "Auto ctap", false);
 			CVar(AutoFaNJump, "Auto FaN jump", false);
 			CVar(AutoRevJump, "Auto rev jump", false);

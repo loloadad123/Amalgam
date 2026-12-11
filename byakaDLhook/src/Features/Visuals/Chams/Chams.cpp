@@ -330,6 +330,23 @@ bool CChams::RenderViewmodel(void* rcx, int flags, int* iReturn)
 }
 bool CChams::RenderViewmodel(const DrawModelState_t& pState, const ModelRenderInfo_t& pInfo, matrix3x4* pBoneToWorld)
 {
+	if (Vars::Visuals::Viewmodel::WeaponOutline.Value)
+	{
+		auto pOutline = F::Materials.GetMaterial(FNV1A::Hash32Const("Wireframe"));
+		if (pOutline && pOutline->m_pMaterial)
+		{
+			F::Materials.SetColor(pOutline, Vars::Menu::Theme::Accent.Value);
+			Begin();
+			I::ModelRender->ForcedMaterialOverride(pOutline->m_pMaterial);
+
+			static auto IVModelRender_DrawModelExecute = U::Hooks.m_mHooks["IVModelRender_DrawModelExecute"];
+			IVModelRender_DrawModelExecute->Call<void>(I::ModelRender, pState, pInfo, pBoneToWorld);
+
+			End();
+			return true;
+		}
+	}
+
 	if (!F::Groups.GroupsActive())
 		return false;
 
