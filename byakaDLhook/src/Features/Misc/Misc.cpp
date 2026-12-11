@@ -167,6 +167,21 @@ void CMisc::AutoStrafe(CTFPlayer* pLocal, CUserCmd* pCmd)
 
 		pCmd->forwardmove = flCosRot * flForward - flSinRot * flSide;
 		pCmd->sidemove = flSinRot * flForward + flCosRot * flSide;
+		break;
+	}
+	case Vars::Misc::Movement::AutoStrafeEnum::CSGO:
+	{
+		static auto cl_sidespeed = H::ConVars.FindVar("cl_sidespeed");
+		const float flSideSpeed = cl_sidespeed->GetFloat();
+		static bool bLeft = false;
+
+		if (pCmd->mousedx)
+			pCmd->sidemove = pCmd->mousedx > 0 ? flSideSpeed : -flSideSpeed;
+		else
+			pCmd->sidemove = (bLeft = !bLeft) ? flSideSpeed : -flSideSpeed;
+
+		pCmd->forwardmove = 0.f;
+		break;
 	}
 	}
 }

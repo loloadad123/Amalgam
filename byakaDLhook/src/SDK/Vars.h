@@ -715,8 +715,8 @@ NAMESPACE_BEGIN(Vars)
 	NAMESPACE_BEGIN(Misc)
 		NAMESPACE_BEGIN(Movement)
 			CVarEnum(AutoStrafe, "Auto strafe", 0, NONE, nullptr,
-				VA_LIST("Off", "Legit", "Directional"),
-				Off, Legit, Directional);
+				VA_LIST("Off", "Legit", "Directional", "CS:GO HvH"),
+				Off, Legit, Directional, CSGO);
 			CVar(AutoStrafeTurnScale, VA_LIST("Turn scale", "Auto strafe turn scale"), 0.5f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 1.f, 0.1f);
 			CVar(AutoStrafeMaxDelta, VA_LIST("Max delta", "Auto strafe max delta"), 180.f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 180.f, 5.f);
 			CVar(Bunnyhop, "Bunnyhop", false);
