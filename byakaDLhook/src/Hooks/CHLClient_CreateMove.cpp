@@ -1,6 +1,7 @@
 #include "../SDK/SDK.h"
 
 #include "../Features/Aimbot/Aimbot.h"
+#include "../Features/Lua/Lua.h"
 #include "../Features/Aimbot/AimbotGlobal/AimbotGlobal.h"
 #include "../Features/Backtrack/Backtrack.h"
 #include "../Features/CritHack/CritHack.h"
@@ -56,6 +57,7 @@ MAKE_HOOK(CHLClient_CreateMove, U::Memory.GetVirtual(I::Client, 21), void,
 	F::Ticks.Start(pLocal, pCmd);
 		F::Aimbot.Run(pLocal, pWeapon, pCmd);
 		F::AimbotGlobal.Trigger(pLocal, pWeapon, pCmd);
+		F::Lua.OnCreateMove(pLocal, pWeapon, pCmd);
 	F::Ticks.End(pLocal, pCmd);
 		F::CritHack.Run(pLocal, pWeapon, pCmd);
 		F::NoSpread.Run(pLocal, pWeapon, pCmd);

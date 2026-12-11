@@ -3,6 +3,7 @@
 #include "Components.h"
 #include "../Notifications/Notifications.h"
 #include "../../Configs/Configs.h"
+#include "../../Lua/Lua.h"
 #include "../../Binds/Binds.h"
 #include "../../Visuals/Groups/Groups.h"
 #include "../../Players/PlayerUtils.h"
@@ -79,26 +80,28 @@ void CMenu::DrawMenu()
 				{ "MISC" },
 				{ "LOGS" },
 				{ "SETTINGS" },
+				{ "LUA" },
 			},
 			{ &iTab },
-			{ H::Draw.Scale(92), H::Draw.Scale(30) },
+			{ H::Draw.Scale(86), H::Draw.Scale(30) },
 			{ H::Draw.Scale(8), H::Draw.Scale(38) },
 			FTabsEnum::VerticalIcons | FTabsEnum::AlignCenter | FTabsEnum::BarBottom,
-			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS } },
+			{ { ICON_MD_PERSON }, { ICON_MD_BOLT }, { ICON_MD_VISIBILITY }, { ICON_MD_ARTICLE }, { ICON_MD_IMPORT_CONTACTS }, { ICON_MD_SETTINGS }, { ICON_MD_CODE } },
 			{}, {}, {}, {}, 0.f, 2.f
 		);
 
 		// sub-tabs on their own row - keeps top-level buttons from overlapping
 		int* pSubVar = nullptr;
-		const char* vSubEntries[6][5] = {
+		const char* vSubEntries[7][5] = {
 			{ "GENERAL", "DRAW" },
 			{ nullptr },
 			{ "ESP", "MISC##", "MENU" },
 			{ nullptr },
 			{ "PLAYERLIST", "SETTINGS##", "OUTPUT" },
-			{ "CONFIG", "BINDS", "MATERIALS", "MISC##" }
+			{ "CONFIG", "BINDS", "MATERIALS", "MISC##" },
+			{ nullptr }
 		};
-		int* pSubVars[6] = { &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab };
+		int* pSubVars[7] = { &iAimbotTab, nullptr, &iVisualsTab, nullptr, &iLogsTab, &iSettingsTab, nullptr };
 
 		if (pSubVars[iTab])
 		{
@@ -131,6 +134,7 @@ void CMenu::DrawMenu()
 				case 3: MenuMisc(); break;
 				case 4: MenuLogs(iLogsTab); break;
 				case 5: MenuSettings(iSettingsTab); break;
+				case 6: MenuLua(); break;
 				}
 			}
 			else
@@ -3778,6 +3782,41 @@ void CMenu::MenuSearch(std::string sSearch)
 	}
 	if (uLastSection)
 		EndSection();
+}
+
+void CMenu::MenuLua()
+{
+	using namespace ImGui;
+
+	if (BeginTable("LuaTable", 1))
+	{
+		TableNextColumn();
+		{
+			if (Section("Lua scripts"))
+			{
+				FToggle("Enabled", &F::Lua.m_bEnabled);
+				if (FButton("Reload", FButtonEnum::Fit | FButtonEnum::SameLine, { 0, 24 }))
+					F::Lua.Refresh();
+
+				for (auto& tScript : F::Lua.m_vScripts)
+				{
+					PushID(tScript.m_sName.c_str());
+					PushStyleColor(ImGuiCol_Text, tScript.m_bLoaded ? F::Render.Active.Value : F::Render.Inactive.Value);
+					FText(tScript.m_sName.c_str(), { 5, 5 });
+					PopStyleColor();
+					PopID();
+				}
+
+				if (!F::Lua.m_sLastError.empty())
+				{
+					PushStyleColor(ImGuiCol_Text, F::Render.Inactive.Value);
+					FText(F::Lua.m_sLastError.c_str(), { 5, 5 });
+					PopStyleColor();
+				}
+			} EndSection();
+		}
+		EndTable();
+	}
 }
 #pragma endregion
 

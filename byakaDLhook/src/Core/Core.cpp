@@ -3,6 +3,7 @@
 #include "../SDK/SDK.h"
 #include "../BytePatches/BytePatches.h"
 #include "../Features/Configs/Configs.h"
+#include "../Features/Lua/Lua.h"
 #include "../Features/ImGui/Menu/Menu.h"
 #include "../Features/EnginePrediction/EnginePrediction.h"
 #include "../Features/Visuals/Materials/Materials.h"
@@ -115,6 +116,7 @@ void CCore::Load()
 	F::Materials.LoadMaterials();
 	H::Fonts.Reload();
 	F::Configs.LoadConfig(F::Configs.m_sCurrentConfig, false);
+	F::Lua.Initialize();
 
 	SDK::Output("byakaDLhook", "Loaded", INFO_COLOR, OUTPUT_CONSOLE | OUTPUT_TOAST | OUTPUT_MENU | OUTPUT_DEBUG, ICON_MD_INFO);
 }
@@ -140,6 +142,7 @@ void CCore::Unload()
 	}
 
 	G::Unload = true;
+	F::Lua.Shutdown();
 	m_bFailed2 = !U::Hooks.Unload() || m_bFailed2;
 	U::BytePatches.Unload();
 	H::Events.Unload();
