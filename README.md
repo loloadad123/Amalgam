@@ -4,6 +4,8 @@
 
   byakaDLhook — fork of Amalgam by loloadad123 for comfortable play.
 
+  byakaDLhook = byakaGoodLuckHokked.
+
   [![Discord](https://img.shields.io/badge/Discord-profile-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1116700887193243668)
   [![Workflow status](https://img.shields.io/github/actions/workflow/status/loloadad123/Amalgam/msbuild.yml?branch=master&style=for-the-badge&v=2)](/../../actions)
   [![Commit activity](https://img.shields.io/github/commit-activity/m/loloadad123/Amalgam?style=for-the-badge)](/../../commits/)
