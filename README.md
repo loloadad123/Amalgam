@@ -1,6 +1,6 @@
 <div align="center">
 
-  ## <img src=".github/assets/byakaDLhook_banner.png" alt="byakaDLhook" width="640">
+  ## <img src=".github/assets/byakaDLhook_banner.png" alt="byakaDLhook" width="800">
 
   byakaDLhook — fork of Amalgam by loloadad123 for comfortable play.
 
