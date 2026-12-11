@@ -1,6 +1,6 @@
 #include "Lua.h"
 
-#include "../../../include/lua/lua.hpp"
+#include "../../../include/lua/src/lua.hpp"
 
 #include <algorithm>
 #include <filesystem>
