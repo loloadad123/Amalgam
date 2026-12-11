@@ -1,0 +1,24 @@
+{
+  "Binds": {},
+  "Groups": {},
+  "Vars": {
+    "Vars::Aimbot::General::AimType": { "-1": 3 },
+    "Vars::Aimbot::General::AutoShoot": { "-1": "true" },
+    "Vars::Aimbot::General::AimFOV": { "-1": 180 },
+    "Vars::Aimbot::Projectile::SplashPrediction": { "-1": 2 },
+    "Vars::Aimbot::Projectile::Hitboxes": { "-1": 7 },
+    "Vars::Aimbot::Projectile::MaxSimulationTime": { "-1": 1.0 },
+    "Vars::Doubletap::Doubletap": { "-1": "true" },
+    "Vars::Doubletap::Warp": { "-1": "true" },
+    "Vars::Misc::Movement::Bunnyhop": { "-1": "true" },
+    "Vars::Misc::Movement::AutoStrafe": { "-1": 3 },
+    "Vars::Misc::Movement::AutoRocketJump": { "-1": "true" },
+    "Vars::Misc::Movement::AutoEdgeJump": { "-1": "true" },
+    "Vars::AntiAim::Enabled": { "-1": "true" },
+    "Vars::AntiAim::YawReal": { "-1": 8 },
+    "Vars::AntiAim::YawFake": { "-1": 9 },
+    "Vars::AntiAim::PitchReal": { "-1": 4 },
+    "Vars::AntiAim::PitchFake": { "-1": 3 },
+    "Vars::AntiAim::NoJitterOnShot": { "-1": "true" }
+  }
+}
