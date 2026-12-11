@@ -26,14 +26,14 @@ jobs:
 
     - name: Build
       working-directory: ${{ env.GITHUB_WORKSPACE }}
-      run: msbuild why0hook.sln /p:Platform=${{ matrix.platform }} /p:Configuration=${{ matrix.configuration }}
+      run: msbuild byakaDLhook.sln /p:Platform=${{ matrix.platform }} /p:Configuration=${{ matrix.configuration }}
     
     - uses: actions/upload-artifact@v4
       with:
-        name: why0hook${{ matrix.platform }}${{ matrix.configuration }}
+        name: byakaDLhook${{ matrix.platform }}${{ matrix.configuration }}
         path: output/${{ matrix.platform }}/${{ matrix.configuration }}/*.dll
     
     - uses: actions/upload-artifact@v4
       with:
-        name: why0hook${{ matrix.platform }}${{ matrix.configuration }}PDB
+        name: byakaDLhook${{ matrix.platform }}${{ matrix.configuration }}PDB
         path: output/${{ matrix.platform }}/${{ matrix.configuration }}/*.pdb
