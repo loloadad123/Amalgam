@@ -720,7 +720,7 @@ NAMESPACE_BEGIN(Vars)
 			CVar(AutoStrafeTurnScale, VA_LIST("Turn scale", "Auto strafe turn scale"), 0.5f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 1.f, 0.1f);
 			CVar(AutoStrafeMaxDelta, VA_LIST("Max delta", "Auto strafe max delta"), 180.f, SLIDER_CLAMP | SLIDER_PRECISION, 0.f, 180.f, 5.f);
 			CVar(Bunnyhop, "Bunnyhop", false);
-			CVar(EdgeJump, "Edge jump", false);
+			CVar(AutoEdgeJump, "Auto edge jump", false);
 			CVar(AutoJumpbug, "Auto jumpbug", false);
 			CVar(BreakJump, "Break jump", false);
 			CVar(AutoRocketJump, "Auto rocket jump", false);

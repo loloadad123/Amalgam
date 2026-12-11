@@ -440,13 +440,32 @@ void CMisc::AutoPeek(CTFPlayer* pLocal, CUserCmd* pCmd, bool bPost)
 
 void CMisc::EdgeJump(CTFPlayer* pLocal, CUserCmd* pCmd, bool bPost)
 {
-	if (!Vars::Misc::Movement::EdgeJump.Value)
+	if (!Vars::Misc::Movement::AutoEdgeJump.Value)
 		return;
 
 	static bool bStaticGround = false;
-	if (!bPost)
-		bStaticGround = pLocal->m_hGroundEntity();
-	else if (bStaticGround && !pLocal->m_hGroundEntity())
+	if (bPost)
+	{
+		if (bStaticGround && !pLocal->m_hGroundEntity())
+			pCmd->buttons |= IN_JUMP;
+		return;
+	}
+
+	bStaticGround = pLocal->m_hGroundEntity();
+	if (!bStaticGround || pLocal->m_vecVelocity().Length2D() < 30.f)
+		return;
+
+	Vec3 vDir = pLocal->m_vecVelocity().Normalized2D();
+	Vec3 vStart = pLocal->GetAbsOrigin() + vDir * 24.f;
+	vStart.z += 8.f;
+	Vec3 vEnd = vStart - Vec3(0.f, 0.f, 48.f);
+
+	CGameTrace trace = {};
+	CTraceFilterWorldAndPropsOnly filter = {};
+	filter.pSkip = pLocal;
+
+	SDK::TraceHull(vStart, vEnd, pLocal->m_vecMins(), pLocal->m_vecMaxs(), MASK_SOLID, &filter, &trace);
+	if (!trace.DidHit())
 		pCmd->buttons |= IN_JUMP;
 }
 
