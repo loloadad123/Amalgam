@@ -662,17 +662,17 @@ void CMenu::MenuHVH(int iTab)
 					FDropdown(Vars::AntiAim::FakeYawBase, FDropdownEnum::Right);
 					FSlider(Vars::AntiAim::RealYawOffset, FSliderEnum::Left);
 					FSlider(Vars::AntiAim::FakeYawOffset, FSliderEnum::Right);
-					PushTransparent(Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Edge && Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Jitter && Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Angled);
+					PushTransparent(Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Edge && Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Jitter && Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Angled && Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Subtle);
 					{
 						FSlider(Vars::AntiAim::RealYawValue, FSliderEnum::Left);
 					}
 					PopTransparent();
-					PushTransparent(Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Edge && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Jitter && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Angled);
+					PushTransparent(Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Edge && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Jitter && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Angled && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Subtle);
 					{
 						FSlider(Vars::AntiAim::FakeYawValue, FSliderEnum::Right);
 					}
 					PopTransparent();
-					PushTransparent(Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Angled && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Angled);
+					PushTransparent(Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Angled && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Angled && Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Subtle && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Subtle);
 					{
 						FSlider(Vars::AntiAim::RealYawAngle, FSliderEnum::Left);
 						FSlider(Vars::AntiAim::FakeYawAngle, FSliderEnum::Right);
@@ -681,6 +681,13 @@ void CMenu::MenuHVH(int iTab)
 					PushTransparent(Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Spin && Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Spin);
 					{
 						FSlider(Vars::AntiAim::SpinSpeed, FSliderEnum::Left);
+					}
+					PopTransparent();
+					PushTransparent(Vars::AntiAim::YawReal.Value != Vars::AntiAim::YawEnum::Subtle && Vars::AntiAim::YawFake.Value != Vars::AntiAim::YawEnum::Subtle && Vars::AntiAim::PitchReal.Value != Vars::AntiAim::PitchRealEnum::Subtle && Vars::AntiAim::PitchFake.Value != Vars::AntiAim::PitchFakeEnum::Subtle);
+					{
+						FSlider(Vars::AntiAim::SubtleAngle, FSliderEnum::Left);
+						FSlider(Vars::AntiAim::SubtlePitch, FSliderEnum::Right);
+						FSlider(Vars::AntiAim::SubtleTicks, FSliderEnum::Left);
 					}
 					PopTransparent();
 					SetCursorPos({ GetWindowWidth() / 2 + GetStyle().WindowPadding.x / 2, GetRowPos() + H::Draw.Scale(8) });

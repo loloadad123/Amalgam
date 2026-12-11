@@ -100,6 +100,16 @@ static inline int GetJitter(uint32_t uHash)
 	return mJitter[uHash] ? 1 : -1;
 }
 
+static float SubtleSign(bool bFake)
+{
+	int iPeriod = Vars::AntiAim::SubtleTicks.Value;
+	if (iPeriod < 1)
+		iPeriod = 1;
+
+	const bool bFlip = (I::GlobalVars->tickcount / iPeriod) % 2;
+	return (bFlip ? 1.f : -1.f) * (bFake ? -1.f : 1.f);
+}
+
 float CAntiAim::GetYawOffset(CTFPlayer* pEntity, bool bFake)
 {
 	const int iMode = bFake ? Vars::AntiAim::YawFake.Value : Vars::AntiAim::YawReal.Value;
@@ -117,6 +127,7 @@ float CAntiAim::GetYawOffset(CTFPlayer* pEntity, bool bFake)
 	case Vars::AntiAim::YawEnum::Angled: return bFake ? Vars::AntiAim::FakeYawAngle.Value : Vars::AntiAim::RealYawAngle.Value;
 	case Vars::AntiAim::YawEnum::Cross: return bFake ? -45.f : 45.f;
 	case Vars::AntiAim::YawEnum::Wide: return bFake ? -150.f : 150.f;
+	case Vars::AntiAim::YawEnum::Subtle: return SubtleSign(bFake) * Vars::AntiAim::SubtleAngle.Value;
 	}
 	return 0.f;
 }
@@ -170,6 +181,7 @@ float CAntiAim::GetPitch(float flCurPitch)
 	case Vars::AntiAim::PitchRealEnum::Zero: flRealPitch = 0.f; break;
 	case Vars::AntiAim::PitchRealEnum::Jitter: flRealPitch = -89.f * iJitter; break;
 	case Vars::AntiAim::PitchRealEnum::ReverseJitter: flRealPitch = 89.f * iJitter; break;
+	case Vars::AntiAim::PitchRealEnum::Subtle: flRealPitch = SubtleSign(false) * Vars::AntiAim::SubtlePitch.Value; break;
 	}
 
 	switch (Vars::AntiAim::PitchFake.Value)
@@ -178,6 +190,7 @@ float CAntiAim::GetPitch(float flCurPitch)
 	case Vars::AntiAim::PitchFakeEnum::Down: flFakePitch = 89.f; break;
 	case Vars::AntiAim::PitchFakeEnum::Jitter: flFakePitch = -89.f * iJitter; break;
 	case Vars::AntiAim::PitchFakeEnum::ReverseJitter: flFakePitch = 89.f * iJitter; break;
+	case Vars::AntiAim::PitchFakeEnum::Subtle: flFakePitch = SubtleSign(true) * Vars::AntiAim::SubtlePitch.Value; break;
 	}
 
 	if (Vars::AntiAim::PitchReal.Value && Vars::AntiAim::PitchFake.Value)
